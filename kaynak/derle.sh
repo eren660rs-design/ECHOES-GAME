@@ -6,7 +6,8 @@ GECICI="$(mktemp -d)"
 if [ "${1:-}" = "--varlik" ]; then swiftc -O Araclar/VarlikHazirla.swift -o "$GECICI/vh"; "$GECICI/vh" "../oyun görselleri" Varliklar; fi
 APP="$GECICI/ECHOES.app/Contents"
 mkdir -p "$APP/MacOS" "$APP/Resources"
-swiftc -O -swift-version 5 Kod/*.swift -o "$APP/MacOS/ECHOES"
+# Apple Silicon (M1 ve sonrası), macOS 13 ve üstü
+swiftc -O -swift-version 5 -target arm64-apple-macos13.0 Kod/*.swift -o "$APP/MacOS/ECHOES"
 cp Varliklar/* "$APP/Resources/"
 mkdir -p "$GECICI/i.iconset"
 for s in 16 32 128 256 512; do sips -z $s $s Varliklar/icon.png --out "$GECICI/i.iconset/icon_${s}x${s}.png" >/dev/null; d=$((s*2)); [ $d -le 512 ] && sips -z $d $d Varliklar/icon.png --out "$GECICI/i.iconset/icon_${s}x${s}@2x.png" >/dev/null; done || true
